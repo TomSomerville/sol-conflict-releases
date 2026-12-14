@@ -18,6 +18,10 @@ for (const [file, name] of GUNS) {
   img.loading = "lazy";
   const cap = document.createElement("figcaption");
   cap.textContent = name;
+  const num = document.createElement("span");
+  num.textContent = String(grid.children.length + 1).padStart(2, "0");
+  cap.append(num);
+  fig.className = "clip";
   fig.append(img, cap);
   grid.append(fig);
 }
