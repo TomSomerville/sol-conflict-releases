@@ -7,110 +7,136 @@
 <meta name="description" content="Sol Conflict: a free multiplayer arena shooter for Windows. Recharging shields, vehicles, 5v5 over LAN, Steam or the internet, and a co-op campaign.">
 <meta property="og:title" content="Sol Conflict">
 <meta property="og:description" content="Free multiplayer arena shooter for Windows. Recharging shields, vehicles, 5v5, co-op campaign.">
-<meta property="og:image" content="https://solconflict.com/assets/img/canyon.webp">
+<meta property="og:image" content="https://solconflict.com/assets/img/title-space.webp">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/img/title-space.webp">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
-<header class="nav">
-  <a class="brand" href="#top">SOL<span>CONFLICT</span></a>
+<div class="space" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand chrome" href="#top" data-text="SOL CONFLICT"><span>SOL CONFLICT</span></a>
   <nav>
     <a href="#features">Features</a>
     <a href="#arsenal">Arsenal</a>
     <a href="#maps">Maps</a>
     <a href="#install">Install</a>
-    <a class="nav-dl" href="#download">Download</a>
+    <a class="nav-dl" href="#top">Download</a>
   </nav>
 </header>
 
-<main id="top">
-  <section class="hero">
-    <div class="hero-text">
-      <p class="eyebrow">Multiplayer arena shooter &middot; Windows</p>
-      <h1>SOL CONFLICT</h1>
-      <p class="lede">Recharging shields, two-weapon carry, grenades, melee and vehicles.
-        Up to ten players, five against five, over your LAN, Steam or the open internet,
-        plus a co-op campaign against the Vrell.</p>
-      <div class="cta" id="download">
-        <a class="btn-primary" id="dl-btn" href="https://github.com/TomSomerville/sol-conflict-releases/releases/latest">
-          <span class="btn-label">Download for Windows</span>
-          <span class="btn-sub" id="dl-sub">Latest release</span>
-        </a>
-        <a class="btn-ghost" href="https://github.com/TomSomerville/sol-conflict-releases/releases">All releases</a>
+<main>
+  <!-- The game's start screen: chrome title, turning rings, a plain menu. -->
+  <section class="title-screen" id="top">
+    <div class="title-block">
+      <div class="title-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+      <svg class="rings" viewBox="-320 -320 640 640" aria-hidden="true">
+        <line class="faint" x1="0" y1="-260" x2="0" y2="260"/>
+        <circle class="faint" r="150"/><circle class="faint" r="220"/><circle class="faint" r="290"/>
+        <g class="spin s0"><circle class="arc" r="150" style="stroke-dasharray:165 306.2 75 396.2"/></g>
+        <g class="spin s1"><circle class="arc" r="220" style="stroke-dasharray:242 449.1 110 581.1"/></g>
+        <g class="spin s2"><circle class="arc" r="290" style="stroke-dasharray:319 592 145 766"/></g>
+        <g class="spin ticks" id="ticks"></g>
+      </svg>
+      <h1 class="chrome big" data-text="SOL CONFLICT"><span>SOL CONFLICT</span></h1>
+      <p class="tagline">THE WAR FOR MARS</p>
+    </div>
+
+    <nav class="menu" id="download" aria-label="Main menu">
+      <a class="lit" id="dl-btn" href="https://github.com/TomSomerville/sol-conflict-releases/releases/latest">DOWNLOAD</a>
+      <a href="#features">FEATURES</a>
+      <a href="#arsenal">ARSENAL</a>
+      <a href="#maps">MAPS</a>
+      <a href="#install">INSTALL</a>
+    </nav>
+    <p class="meta"><span id="dl-sub">Latest release</span> &middot; <span id="dl-meta">Free &middot; 64-bit Windows 10/11</span></p>
+    <span class="version" id="ver"></span>
+  </section>
+
+  <section id="features" class="screen">
+    <header class="screen-head">
+      <h2 class="chrome" data-text="FEATURES"><span>FEATURES</span></h2>
+      <p class="label">Briefing</p>
+    </header>
+    <div class="panel">
+      <p class="sub">A multiplayer arena shooter. Recharging shields, two guns, grenades and vehicles,
+        five against five over your LAN, Steam or the open internet, plus a co-op campaign against the Vrell.</p>
+      <div class="grid features">
+        <article><h3>Shields and two guns</h3><p>Shields recharge when you get out of the fight. Carry two weapons, throw grenades, and melee up close. No sprint.</p></article>
+        <article><h3>Vehicles</h3><p>Four per side on Canyon. You steer by looking. Vehicles shove each other by weight, and explosions throw and flip them.</p></article>
+        <article><h3>Six game types</h3><p>Slayer, Free for All, Capture the Flag, King of the Hill, Oddball and Race. Variants include Snipers, Rockets, Shotguns, On Foot and Precision.</p></article>
+        <article><h3>Play anywhere</h3><p>A built-in game browser finds games on your LAN and on Steam. You can also host on the internet and have friends join by IP.</p></article>
+        <article><h3>Co-op campaign</h3><p>Martian and Terran soldiers in one squad, three missions against the Vrell and their shielded Wardens: Hold the Canyon, Core Run and Last Light.</p></article>
+        <article><h3>Bots</h3><p>The host can fill any game with bots, which make room as people join. Play with bots works offline too.</p></article>
       </div>
-      <p class="meta" id="dl-meta">Free &middot; 64-bit Windows 10/11</p>
-      <div class="shield" aria-hidden="true">
-        <div class="shield-label"><span>SHIELD</span><span>RECHARGING</span></div>
-        <div class="shield-bar"><i></i></div>
+    </div>
+  </section>
+
+  <section id="arsenal" class="screen">
+    <header class="screen-head">
+      <h2 class="chrome" data-text="ARSENAL"><span>ARSENAL</span></h2>
+      <p class="label">Armory &middot; 9 weapons</p>
+    </header>
+    <div class="panel">
+      <p class="sub">Human and Vrell weapons, from the Kestrel sidearm to the Hammer rocket launcher.</p>
+      <div class="grid guns" id="guns"></div>
+    </div>
+  </section>
+
+  <section id="maps" class="screen">
+    <header class="screen-head">
+      <h2 class="chrome" data-text="MAPS"><span>MAPS</span></h2>
+      <p class="label">Battlefields</p>
+    </header>
+    <div class="panel">
+      <div class="grid maps">
+        <figure>
+          <img src="assets/img/canyon.webp" alt="Top-down plan of Canyon" loading="lazy">
+          <figcaption><strong>Canyon</strong>A long enclosed valley with a bunker at each end, a rocket launcher on the central hill, teleporters, and a cave network behind the cliff wall.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/rift.webp" alt="Top-down plan of Rift" loading="lazy">
+          <figcaption><strong>Rift</strong>A Mars canyon swinging round a flat-topped mesa, with a dome habitat and watchtower for each team.</figcaption>
+        </figure>
       </div>
     </div>
-    <div class="hero-art">
-      <div class="frame clip"><img class="clip" src="assets/img/gun-lancer.webp" alt="The Lancer rifle" width="800" height="450"></div>
-      <span class="tag">LANCER // ASSAULT RIFLE</span>
+  </section>
+
+  <section id="install" class="screen">
+    <header class="screen-head">
+      <h2 class="chrome" data-text="INSTALL"><span>INSTALL</span></h2>
+      <p class="label">Deployment</p>
+    </header>
+    <div class="panel">
+      <ol class="steps">
+        <li>Download the latest <code>.zip</code> from the menu at the top.</li>
+        <li>Right-click it, choose <em>Extract All</em>, and open the folder.</li>
+        <li>Run <code>SolConflict.exe</code>. If Windows SmartScreen warns about an unknown publisher, choose <em>More info</em> and then <em>Run anyway</em>.</li>
+        <li>To host on the internet, forward UDP port <code>24642</code> on your router. LAN and Steam games need no setup.</li>
+      </ol>
+      <table class="controls">
+        <thead><tr><th>Key</th><th>Action</th><th>Key</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>WASD</kbd></td><td>Move</td><td><kbd>Mouse</kbd></td><td>Aim, fire (left), zoom (right)</td></tr>
+          <tr><td><kbd>Space</kbd></td><td>Jump</td><td><kbd>Ctrl</kbd></td><td>Crouch</td></tr>
+          <tr><td><kbd>R</kbd></td><td>Reload</td><td><kbd>E</kbd></td><td>Interact / board vehicle</td></tr>
+          <tr><td><kbd>F</kbd></td><td>Melee</td><td><kbd>Tab</kbd></td><td>Throw grenade</td></tr>
+          <tr><td><kbd>Q</kbd></td><td>Switch weapons</td><td><kbd>V</kbd></td><td>Helmet light</td></tr>
+        </tbody>
+      </table>
+      <p class="sub">Every key can be rebound in the game.</p>
     </div>
   </section>
 
-
-  <section id="features" class="band">
-    <p class="label">01 // BRIEFING</p>
-    <h2>Features</h2>
-    <div class="grid features">
-      <article class="panel clip"><h3>Shields and two guns</h3><p>Shields recharge when you get out of the fight. Carry two weapons, throw grenades, and melee up close. No sprint.</p></article>
-      <article class="panel clip"><h3>Vehicles</h3><p>Four per side on Canyon. You steer by looking. Vehicles shove each other by weight, and explosions throw and flip them.</p></article>
-      <article class="panel clip"><h3>Six game types</h3><p>Slayer, Free for All, Capture the Flag, King of the Hill, Oddball and Race. Variants include Snipers, Rockets, Shotguns, On Foot and Precision.</p></article>
-      <article class="panel clip"><h3>Play anywhere</h3><p>A built-in game browser finds games on your LAN and on Steam. You can also host on the internet and have friends join by IP.</p></article>
-      <article class="panel clip"><h3>Co-op campaign</h3><p>Martian and Terran soldiers in one squad, three missions against the Vrell and their shielded Wardens: Hold the Canyon, Core Run and Last Light.</p></article>
-      <article class="panel clip"><h3>Bots</h3><p>The host can fill any game with bots, which make room as people join. Play with bots works offline too.</p></article>
-    </div>
-  </section>
-
-  <section id="arsenal" class="band dark">
-    <p class="label">02 // ARMORY</p>
-    <h2>Arsenal</h2>
-    <p class="sub">Nine weapons, human and Vrell, from the Kestrel sidearm to the Hammer rocket launcher.</p>
-    <div class="grid guns" id="guns"></div>
-  </section>
-
-  <section id="maps" class="band">
-    <p class="label">03 // BATTLEFIELDS</p>
-    <h2>Maps</h2>
-    <div class="grid maps">
-      <figure class="panel clip">
-        <img src="assets/img/canyon.webp" alt="Top-down plan of Canyon" loading="lazy">
-        <figcaption><strong>Canyon</strong>: a long enclosed valley with a bunker at each end, a rocket launcher on the central hill, teleporters, and a cave network behind the cliff wall.</figcaption>
-      </figure>
-      <figure class="panel clip">
-        <img src="assets/img/rift.webp" alt="Top-down plan of Rift" loading="lazy">
-        <figcaption><strong>Rift</strong>: a Mars canyon swinging round a flat-topped mesa, with a dome habitat and watchtower for each team.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section id="install" class="band dark">
-    <p class="label">04 // DEPLOYMENT</p>
-    <h2>Install</h2>
-    <ol class="steps">
-      <li>Download the latest <code>.zip</code> above.</li>
-      <li>Right-click it, choose <em>Extract All</em>, and open the folder.</li>
-      <li>Run <code>SolConflict.exe</code>. If Windows SmartScreen warns about an unknown publisher, choose <em>More info</em> and then <em>Run anyway</em>.</li>
-      <li>To host on the internet, forward UDP port <code>24642</code> on your router. LAN and Steam games need no setup.</li>
-    </ol>
-    <h3 class="controls-h">Controls</h3>
-    <table class="controls">
-      <tr><td><span>WASD</span></td><td>Move</td><td><span>Mouse</span></td><td>Aim, fire (left), zoom (right)</td></tr>
-      <tr><td><span>Space</span></td><td>Jump</td><td><span>Ctrl</span></td><td>Crouch</td></tr>
-      <tr><td><span>R</span></td><td>Reload</td><td><span>E</span></td><td>Interact / board vehicle</td></tr>
-      <tr><td><span>F</span></td><td>Melee</td><td><span>Tab</span></td><td>Throw grenade</td></tr>
-      <tr><td><span>Q</span></td><td>Switch weapons</td><td><span>V</span></td><td>Helmet light</td></tr>
-    </table>
-    <p class="sub">Every key can be rebound in the game.</p>
-  </section>
-
-  <section class="band" id="changes">
-    <p class="label">05 // LATEST TRANSMISSION</p>
-    <h2>Latest release</h2>
-    <div id="notes" class="notes panel clip"><p class="sub">Loading release notes&hellip;</p></div>
+  <section id="changes" class="screen">
+    <header class="screen-head">
+      <h2 class="chrome" data-text="LATEST RELEASE"><span>LATEST RELEASE</span></h2>
+      <p class="label">Latest transmission</p>
+    </header>
+    <div id="notes" class="panel notes"><p class="sub">Loading release notes&hellip;</p></div>
+    <p class="after"><a class="btn" href="https://github.com/TomSomerville/sol-conflict-releases/releases">All releases</a></p>
   </section>
 </main>
 

@@ -9,6 +9,23 @@ const GUNS = [
 
 document.getElementById("yr").textContent = new Date().getFullYear();
 
+// The 24 tick marks round the outer ring, every sixth one longer, as in the game's TitleDecor.
+const ticks = document.getElementById("ticks");
+for (let k = 0; k < 24; k++) {
+  const a = k * Math.PI * 2 / 24, r1 = 288, r2 = k % 6 ? 296 : 306;
+  const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+  l.setAttribute("x1", (Math.cos(a) * r1).toFixed(1)); l.setAttribute("y1", (Math.sin(a) * r1).toFixed(1));
+  l.setAttribute("x2", (Math.cos(a) * r2).toFixed(1)); l.setAttribute("y2", (Math.sin(a) * r2).toFixed(1));
+  ticks.append(l);
+}
+
+// The top bar stays hidden on the title screen, like the game, and slides in once you scroll past.
+const nav = document.getElementById("nav");
+new IntersectionObserver(([e]) => nav.classList.toggle("on", !e.isIntersecting), { threshold: 0.15 })
+  .observe(document.querySelector(".title-screen .menu"));
+// The Download link in the top bar goes straight to the file once we know it.
+const navDl = nav.querySelector(".nav-dl");
+
 const grid = document.getElementById("guns");
 for (const [file, name] of GUNS) {
   const fig = document.createElement("figure");
@@ -69,11 +86,13 @@ async function loadRelease() {
 
     if (asset) {
       document.getElementById("dl-btn").href = asset.browser_download_url;
+      navDl.href = asset.browser_download_url;
       document.getElementById("dl-sub").textContent = `${version} · ${fmtSize(asset.size)}`;
     } else {
       document.getElementById("dl-sub").textContent = version;
     }
     document.getElementById("dl-meta").textContent = `Free · 64-bit Windows 10/11 · Released ${date}`;
+    document.getElementById("ver").textContent = version;
 
     notes.innerHTML =
       `<h3>${version.replace(/</g, "&lt;")}</h3><p class="date">${date}</p>` +
