@@ -213,18 +213,3 @@ footer {
   .nav nav a:not(.nav-dl) { display: none; }
 }
 
-/* ---------- story ---------- */
-.story-lede { font-size: 1.2rem; color: #d3e0ec; max-width: 46em; }
-.factions { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin: 28px 0 34px; }
-.faction { padding: 22px 26px; }
-.faction h3 { margin: 0 0 .4em; text-transform: uppercase; letter-spacing: .12em; font-size: 1.3rem; color: #fff; }
-.faction p { margin: 0; color: #b6c7d6; }
-.faction .faction-tag { font-family: var(--mono); font-size: .75rem; letter-spacing: .25em; margin-bottom: 6px; }
-.faction.red { border-color: rgba(255,96,64,.5); background: linear-gradient(135deg, rgba(120,28,14,.45), var(--panel) 60%); }
-.faction.red .faction-tag { color: #ff7a55; }
-.faction.blue { border-color: rgba(90,160,255,.55); background: linear-gradient(135deg, rgba(20,60,130,.5), var(--panel) 60%); }
-.faction.blue .faction-tag { color: #7fb4ff; }
-.timeline { list-style: none; padding: 0 0 0 22px; margin: 0; max-width: 900px; border-left: 1px solid var(--edge); }
-.timeline li { position: relative; padding: 8px 0 14px 18px; color: #b6c7d6; }
-.timeline li::before { content: ""; position: absolute; left: -27px; top: 15px; width: 9px; height: 9px; background: var(--shield); box-shadow: 0 0 8px var(--shield); transform: rotate(45deg); }
-.timeline b { display: block; font-family: var(--mono); color: var(--hud); letter-spacing: .15em; font-weight: 400; }
