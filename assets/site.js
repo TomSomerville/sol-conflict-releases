@@ -1,4 +1,4 @@
-// Release repo that holds the Windows builds as GitHub Release assets.
+// Release repo that holds the Windows and Linux builds as GitHub Release assets.
 const REPO = "TomSomerville/sol-conflict-releases";
 
 const GUNS = [
@@ -54,6 +54,11 @@ function pickAsset(assets) {
   return bin.find(a => /win/i.test(a.name)) || bin[0];
 }
 
+// The Linux build is a .tar.gz whose name mentions linux.
+function pickLinux(assets) {
+  return assets.find(a => /linux/i.test(a.name) && /\.(tar\.gz|tgz|zip)$/i.test(a.name));
+}
+
 // Minimal, safe markdown for release notes: headings, bullets, bold, inline code.
 function renderNotes(md) {
   const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -90,6 +95,12 @@ async function loadRelease() {
       document.getElementById("dl-sub").textContent = `${version} · ${fmtSize(asset.size)}`;
     } else {
       document.getElementById("dl-sub").textContent = version;
+    }
+    const lin = pickLinux(rel.assets || []);
+    if (lin) {
+      document.getElementById("dl-linux").href = lin.browser_download_url;
+      document.getElementById("dl-linux-size").textContent = `· ${fmtSize(lin.size)}`;
+      document.getElementById("dl-alt").hidden = false;
     }
     document.getElementById("dl-meta").textContent = `Free · 64-bit Windows 10/11 · Released ${date}`;
     document.getElementById("ver").textContent = version;

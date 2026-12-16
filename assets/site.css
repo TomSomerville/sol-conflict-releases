@@ -116,6 +116,7 @@ em { color: #fff; font-style: normal; }
 }
 .menu:hover a.lit:not(:hover) { color: var(--title-blue); text-shadow: none; }
 .meta { margin: 18px 0 0; color: var(--dim); font-size: .9rem; text-align: center; position: relative; }
+.meta.alt { margin-top: 6px; font-size: .85rem; }
 .version { position: absolute; right: 22px; bottom: 16px; color: rgba(115,153,204,.7); font-size: 16px; }
 
 /* ---------- top bar: only once you leave the title screen ---------- */
