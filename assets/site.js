@@ -89,20 +89,21 @@ async function loadRelease() {
     const date = new Date(rel.published_at).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
     const version = rel.tag_name || rel.name;
 
+    const lin = pickLinux(rel.assets || []);
     if (asset) {
       document.getElementById("dl-btn").href = asset.browser_download_url;
-      navDl.href = asset.browser_download_url;
-      document.getElementById("dl-sub").textContent = `${version} · ${fmtSize(asset.size)}`;
-    } else {
-      document.getElementById("dl-sub").textContent = version;
+      document.getElementById("dl-win-meta").textContent = `Windows 10/11, 64-bit · ${fmtSize(asset.size)}`;
     }
-    const lin = pickLinux(rel.assets || []);
     if (lin) {
       document.getElementById("dl-linux").href = lin.browser_download_url;
-      document.getElementById("dl-linux-size").textContent = `· ${fmtSize(lin.size)}`;
-      document.getElementById("dl-alt").hidden = false;
+      document.getElementById("dl-lin-meta").textContent = `Linux & Steam Deck · ${fmtSize(lin.size)}`;
     }
-    document.getElementById("dl-meta").textContent = `Free · 64-bit Windows 10/11 · Released ${date}`;
+    // The top bar's Download goes straight to the build for the visitor's own system.
+    const onLinux = /linux|x11|cros/i.test(navigator.userAgent) && !/android/i.test(navigator.userAgent);
+    const mine = onLinux ? (lin || asset) : (asset || lin);
+    if (mine) navDl.href = mine.browser_download_url;
+    document.getElementById("dl-sub").textContent = version;
+    document.getElementById("dl-meta").textContent = `Free · Released ${date}`;
     document.getElementById("ver").textContent = version;
 
     notes.innerHTML =
