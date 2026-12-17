@@ -5,6 +5,7 @@ const GUNS = [
   ["lancer", "Lancer"], ["kestrel", "Kestrel"], ["breacher", "Breacher"],
   ["longshot", "Longshot"], ["hammer", "Hammer"], ["arc_repeater", "Arc Repeater"],
   ["arc_pistol", "Arc Pistol"], ["thorn", "Thorn"], ["nova", "Nova"],
+  ["halberd", "Halberd"],
 ];
 
 document.getElementById("yr").textContent = new Date().getFullYear();
